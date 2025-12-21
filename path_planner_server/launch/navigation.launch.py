@@ -5,13 +5,14 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    pkg_share = get_package_share_directory('path_planner_server')
     controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'controller.yaml')
     bt_navigator_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'bt_navigator.yaml')
     planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'planner_server.yaml')
     recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'recovery.yaml')
     nav2_yaml = os.path.join(get_package_share_directory('localization_server'), 'config', 'amcl_config_initialized.yaml')
     map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'turtlebot_area.yaml')
-
+    bt_xml_path = os.path.join(pkg_share, 'config', 'navigate_to_pose_w_replanning_and_recovery.xml')
     return LaunchDescription([
         Node(
             package='nav2_map_server',
@@ -51,7 +52,9 @@ def generate_launch_description():
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
-            parameters=[bt_navigator_yaml]),
+            parameters=[bt_navigator_yaml,
+            {'default_nav_to_pose_bt_xml': bt_xml_path},
+            {'default_nav_through_poses_bt_xml': bt_xml_path}]),
         Node(
             package='nav2_lifecycle_manager',
             executable='lifecycle_manager',
