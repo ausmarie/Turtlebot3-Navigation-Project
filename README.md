@@ -55,7 +55,7 @@ mkdir -p ~/turtlebot3_ws/src
 cd ~
 
 # Clone and Move Files
-git clone https://github.com/MohamedAliZouariEng/Turtlebot3-Navigation-Project.git
+git clone https://github.com/ausmarie/Turtlebot3-Navigation-Project.git
 mv Turtlebot3-Navigation-Project/* ~/turtlebot3_ws/src/
 rm -rf Turtlebot3-Navigation-Project
 
